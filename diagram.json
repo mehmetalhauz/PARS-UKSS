@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 10.2, "left": 133.8, "attrs": {} },
+    { "type": "wokwi-analog-joystick", "id": "joystick1", "top": 249, "left": 226.2, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 103.6, "left": 460.8, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo2", "top": 103.6, "left": -86.4, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -90, "left": 263, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -34.45,
+      "left": 182.4,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "joystick1:GND", "uno:GND.2", "black", [ "v38.4", "h105.6", "v-172.8", "h-96" ] ],
+    [ "joystick1:VCC", "uno:5V", "red", [ "v38.4", "h96", "v-163.2", "h-57.6" ] ],
+    [ "joystick1:HORZ", "uno:A0", "green", [ "v19.2", "h86.4", "v-163.2", "h-19.2" ] ],
+    [ "joystick1:VERT", "uno:A1", "green", [ "v28.8", "h115.2", "v-172.8", "h-9.6" ] ],
+    [ "joystick1:SEL", "uno:2", "green", [ "v48", "h144", "v-432", "h-57.6" ] ],
+    [ "servo2:GND", "uno:GND.1", "black", [ "h-28.8", "v-163.2", "h364.8" ] ],
+    [ "servo2:V+", "uno:5V", "green", [ "h-28.8", "v67.3", "h412.8" ] ],
+    [ "servo2:PWM", "uno:9", "green", [ "h-67.2", "v-172.6", "h451.2" ] ],
+    [ "servo1:GND", "uno:GND.1", "black", [ "h-9.6", "v-163.2", "h-201.6" ] ],
+    [ "servo1:V+", "uno:5V", "green", [ "h-9.6", "v57.7", "h-153.6" ] ],
+    [ "servo1:PWM", "uno:10", "green", [ "h9.6", "v-172.6", "h-182.4" ] ],
+    [ "led1:A", "uno:7", "green", [ "v28.8", "h38.4" ] ],
+    [ "led1:C", "r1:2", "green", [ "v19.2", "h-9.2" ] ],
+    [ "r1:1", "uno:GND.1", "green", [ "v19.2", "h67.2" ] ]
+  ],
+  "dependencies": {}
+}
